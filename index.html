@@ -1918,6 +1918,19 @@
         .lt-page { display: none; flex-direction: column; gap: calc(12px * var(--lsz)); flex: 1; }
         html:not([data-litepage]) #lt-main, html[data-litepage="main"] #lt-main, html[data-litepage="cal"] #lt-cal, html[data-litepage="qibla"] #lt-qibla { display: flex; }
         .lt-page > *, #lt-main > * { flex-shrink: 0; }
+        html[data-litepage="qguide"] #lt-qguide { display: flex; }
+        .lt-sticky { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; box-sizing: border-box; padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 10px); background: var(--lite-bg); border-top: 3px solid var(--lite-line); z-index: 5; }
+        #lt-cal, #lt-qguide { padding-bottom: calc(90px * var(--lsz) + env(safe-area-inset-bottom, 0px)); }
+        .lt-sticky button { background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; border-color: var(--lite-next-bg) !important; }
+        .lt-guide { display: flex; flex-direction: column; gap: 10px; }
+        .lt-guide .qg-card { display: flex; gap: 12px; background: var(--lite-bg) !important; border: 3px solid var(--lite-line) !important; border-radius: 16px; padding: 12px; box-shadow: none !important; }
+        .lt-guide .qg-card.now { background: var(--lite-next-bg) !important; border-color: var(--lite-next-bg) !important; }
+        .lt-guide .qg-icon { font-size: calc(30px * var(--lsz)); width: auto; }
+        .lt-guide .qg-title { color: var(--lite-fg) !important; font-size: calc(22px * var(--lsz)) !important; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+        .lt-guide .qg-time { color: var(--lite-fg) !important; white-space: nowrap; }
+        .lt-guide .qg-text, .lt-guide .qg-text small { color: var(--lite-fg) !important; font-size: calc(19px * var(--lsz)) !important; line-height: 1.4; opacity: 1 !important; }
+        .lt-guide .qg-card.now .qg-title, .lt-guide .qg-card.now .qg-time, .lt-guide .qg-card.now .qg-text, .lt-guide .qg-card.now .qg-text small { color: var(--lite-next-fg) !important; }
+        .lt-guide > .qg-text { text-align: center; }
         html[data-lite="1"]:not([data-liteapp="1"]), html[data-lite="1"]:not([data-liteapp="1"]) body { height: auto !important; min-height: 100dvh; overflow-x: hidden !important; overflow-y: auto !important; display: block !important; }
         .lt-h { font-size: calc(32px * var(--lsz)); font-weight: 800; margin: 0; }
         .lt-card { border: 4px solid var(--lite-line); border-radius: 20px; padding: calc(12px * var(--lsz)) 14px; }
@@ -2038,8 +2051,7 @@
         <div class="lt-card"><div class="k">Днес</div><div class="v" id="ltc-greg"></div><div class="s" id="ltc-hijri"></div></div>
         <div class="lt-card hi" id="ltc-next"></div>
         <div class="lt-card" style="padding:0 2px"><div id="ltc-list"></div></div>
-        <button class="lt-wide" id="ltc-month">Месечен календар</button>
-        <div class="lt-bar" style="grid-template-columns:1fr"><button id="ltc-back">← Назад</button></div>
+        <div class="lt-bar lt-sticky" style="grid-template-columns:1fr"><button id="ltc-back">← Назад</button></div>
       </div>
       <div id="lt-qibla" class="lt-page">
         <h2 class="lt-h">🧭 Къбле</h2>
@@ -2055,6 +2067,11 @@
         <button class="lt-wide hi" id="ltq-start">🧭 Включи компаса</button>
         <div class="lt-qstat" id="ltq-stat"></div>
         <div class="lt-bar"><button id="ltq-more">Без компас</button><button id="ltq-back">← Назад</button></div>
+      </div>
+      <div id="lt-qguide" class="lt-page">
+        <h2 class="lt-h">☀️ Къбле без компас</h2>
+        <div id="ltg-list" class="lt-guide"></div>
+        <div class="lt-bar lt-sticky" style="grid-template-columns:1fr"><button id="ltg-back">← Назад</button></div>
       </div>
     </div>
     <button id="lite-back">← Обратно към лесния изглед</button>
@@ -4110,9 +4127,11 @@
         function litePage(p) {
             document.documentElement.setAttribute('data-litepage', p);
             if (p !== 'qibla' && typeof compassActive !== 'undefined' && compassActive) stopCompass(true);
+            if (typeof syncHistory === 'function') setTimeout(syncHistory, 0);
             if (p === 'cal') renderLiteCal();
             if (p === 'qibla') { statsUse('kuble', 'Къбле – отворен екран'); try { updateQiblaInfo(); } catch (e) { console.warn(e); } renderLiteQibla(null); }
             if (p === 'main') { liteRowsKey = ''; renderLite(); }
+            if (p === 'qguide') { statsUse('kuble-bez-kompas', 'Къбле без компас – отворено'); try { updateQiblaInfo(); } catch (e) { console.warn(e); } document.getElementById('ltg-list').innerHTML = qiblaGuideList.innerHTML; }
             window.scrollTo(0, 0); fitLite();
         }
         async function renderLiteCal() {
@@ -4159,7 +4178,7 @@
             cancelAnimationFrame(liteFitRaf);
             liteFitRaf = requestAnimationFrame(() => {
                 const v = document.getElementById('lite-view'), page = document.documentElement.getAttribute('data-litepage') || 'main';
-                if (page === 'cal' || document.documentElement.getAttribute('data-liteapp') === '1') { v.style.setProperty('--fit', '1'); return; }
+                if (page === 'cal' || page === 'qguide' || document.documentElement.getAttribute('data-liteapp') === '1') { v.style.setProperty('--fit', '1'); return; }
                 let fit = 1; v.style.setProperty('--fit', '1'); v.style.minHeight = '0';
                 for (let i = 0; i < 4; i++) {
                     const hgt = v.scrollHeight, avail = window.innerHeight;
@@ -5035,7 +5054,8 @@
             [menuSheet, () => closeMenu()]
         ];
         const isOpen = (el) => !el.classList.contains('hidden');
-        const isHomeState = () => isOpen(prayerTimesView) && !overlayLayers().some(([el]) => isOpen(el));
+        const litePageNow = () => (liteMode && document.documentElement.getAttribute('data-litepage')) || 'main';
+        const isHomeState = () => isOpen(prayerTimesView) && !overlayLayers().some(([el]) => isOpen(el)) && litePageNow() === 'main';
         let historyBackPending = false;
         function syncHistory() {
             if (historyBackPending) return;
@@ -5047,6 +5067,7 @@
             if (historyBackPending) { historyBackPending = false; syncHistory(); return; }
             const top = overlayLayers().find(([el]) => isOpen(el));
             if (top) top[1]();
+            else if (litePageNow() !== 'main') litePage(litePageNow() === 'qguide' ? 'qibla' : 'main');
             else if (!isOpen(prayerTimesView)) showPrayerTimesView();
             syncHistory();
         });
@@ -6223,8 +6244,8 @@
             document.getElementById('lt-cal').addEventListener('click', () => litePage('cal'));
             document.getElementById('ltc-back').addEventListener('click', () => litePage('main'));
             document.getElementById('ltq-back').addEventListener('click', () => litePage('main'));
-            document.getElementById('ltc-month').addEventListener('click', () => liteOpenApp('nav-sacred'));
-            document.getElementById('ltq-more').addEventListener('click', () => liteOpenApp('nav-qibla'));
+            document.getElementById('ltq-more').addEventListener('click', () => litePage('qguide'));
+            document.getElementById('ltg-back').addEventListener('click', () => litePage('qibla'));
             document.getElementById('ltq-start').addEventListener('click', () => { qiblaStartBtn.click(); setTimeout(() => renderLiteQibla(compassActive && compassGotData ? smoothHeading : null), 50); });
             document.getElementById('lt-big').addEventListener('click', () => { if (selectedDate.toDateString() !== new Date().toDateString()) returnToToday(); });
             document.getElementById('lite-back').addEventListener('click', liteBackToMain);
