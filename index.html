@@ -1878,29 +1878,29 @@
         html[data-lite="1"]:not([data-liteapp="1"]) #lite-view { display: flex; }
         html[data-lite="1"][data-liteapp="1"] #lite-back { display: block; }
         html[data-lite="1"] *, html[data-lite="1"] *::before, html[data-lite="1"] *::after { animation: none !important; transition: none !important; }
-        #lite-view { flex-direction: column; gap: calc(12px * var(--ls)); min-height: 100dvh; box-sizing: border-box; max-width: 560px; margin: 0 auto;
+        #lite-view { --lsz: calc(var(--ls) * var(--fit, 1)); flex-direction: column; gap: calc(12px * var(--lsz)); min-height: 100dvh; box-sizing: border-box; max-width: 560px; margin: 0 auto;
             padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
             background: var(--lite-bg); color: var(--lite-fg); font-family: system-ui, -apple-system, Roboto, "Segoe UI", "Noto Sans", sans-serif; line-height: 1.25; }
         #lite-view button { font: inherit; color: inherit; background: none; cursor: pointer; }
         .lt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .lt-date { font-size: calc(21px * var(--ls)); font-weight: 700; }
-        .lt-date small { display: block; font-size: calc(18px * var(--ls)); font-weight: 600; margin-top: 2px; }
-        .lt-city { flex-shrink: 0; white-space: nowrap; font-size: calc(22px * var(--ls)); font-weight: 700; border: 3px solid var(--lite-line) !important; border-radius: 14px; padding: 8px 12px; max-width: 62%; overflow: hidden; text-overflow: ellipsis; }
+        .lt-date { font-size: calc(21px * var(--lsz)); font-weight: 700; }
+        .lt-date small { display: block; font-size: calc(18px * var(--lsz)); font-weight: 600; margin-top: 2px; }
+        .lt-city { flex-shrink: 0; white-space: nowrap; font-size: calc(22px * var(--lsz)); font-weight: 700; border: 3px solid var(--lite-line) !important; border-radius: 14px; padding: 8px 12px; max-width: 62%; overflow: hidden; text-overflow: ellipsis; }
         .lt-big { border: 4px solid var(--lite-line) !important; border-radius: 20px; padding: 12px 14px; text-align: center; }
-        .lt-big .l1 { font-size: calc(24px * var(--ls)); font-weight: 700; }
-        .lt-big .l2 { font-size: calc(66px * var(--ls)); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
-        .lt-big .l3 { font-size: calc(26px * var(--ls)); font-weight: 700; }
+        .lt-big .l1 { font-size: calc(24px * var(--lsz)); font-weight: 700; }
+        .lt-big .l2 { font-size: calc(66px * var(--lsz)); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+        .lt-big .l3 { font-size: calc(26px * var(--lsz)); font-weight: 700; }
         .lt-rows { display: flex; flex-direction: column; gap: 6px; }
-        .lt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: calc(29px * var(--ls)); font-weight: 700; padding: 0 12px; white-space: nowrap;
-            min-height: calc(58px * var(--ls)); border-radius: 14px; border: 3px solid transparent; font-variant-numeric: tabular-nums; }
+        .lt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: calc(29px * var(--lsz)); font-weight: 700; padding: 0 12px; white-space: nowrap;
+            min-height: calc(58px * var(--lsz)); border-radius: 14px; border: 3px solid transparent; font-variant-numeric: tabular-nums; }
         .lt-row.next { background: var(--lite-next-bg); color: var(--lite-next-fg); }
         .lt-row.next .lt-n::before { content: '▶ '; font-size: 0.7em; vertical-align: 0.12em; }
         html[data-litesize="l"] .lt-row.next .lt-n::before { content: none; }
         .lt-row.now { border: 4px solid var(--lite-now); }
-        .lt-tag { display: none; font-size: calc(16px * var(--ls)); font-weight: 800; border-radius: 8px; padding: 3px 8px; margin-left: 10px; vertical-align: 0.25em; background: var(--lite-now); color: var(--lite-bg); }
+        .lt-tag { display: none; font-size: calc(16px * var(--lsz)); font-weight: 800; border-radius: 8px; padding: 3px 8px; margin-left: 10px; vertical-align: 0.25em; background: var(--lite-now); color: var(--lite-bg); }
         .lt-row.now .lt-tag { display: inline-block; }
         .lt-btns { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 6px; }
-        .lt-btns button { border: 3px solid var(--lite-line) !important; border-radius: 16px; text-align: center; font-size: calc(19px * var(--ls)) !important; font-weight: 700; padding: 10px 0; }
+        .lt-btns button { border: 3px solid var(--lite-line) !important; border-radius: 16px; text-align: center; font-size: calc(19px * var(--lsz)) !important; font-weight: 700; padding: 10px 0; }
         .lt-btns button span { display: block; font-size: 1.45em; line-height: 1.1; }
         #lite-back { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 60; font: 700 22px system-ui, Roboto, sans-serif;
             padding: 14px 0; border-radius: 16px; background: var(--lite-next-bg); color: var(--lite-next-fg); border: 3px solid var(--lite-line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
@@ -1914,6 +1914,90 @@
         .lite-seg { display: flex; gap: 6px; }
         .lite-seg button { flex: 1; border-radius: 10px; padding: 8px 2px; font-weight: 800; border: 2px solid rgba(127, 127, 127, 0.5); line-height: 1.15; }
         .lite-seg button.on { outline: 3px solid #1aaa42; outline-offset: 1px; }
+            /* страници в лесния изглед */
+        .lt-page { display: none; flex-direction: column; gap: calc(12px * var(--lsz)); flex: 1; }
+        html:not([data-litepage]) #lt-main, html[data-litepage="main"] #lt-main, html[data-litepage="cal"] #lt-cal, html[data-litepage="qibla"] #lt-qibla { display: flex; }
+        .lt-page > *, #lt-main > * { flex-shrink: 0; }
+        html[data-lite="1"]:not([data-liteapp="1"]), html[data-lite="1"]:not([data-liteapp="1"]) body { height: auto !important; min-height: 100dvh; overflow-x: hidden !important; overflow-y: auto !important; display: block !important; }
+        .lt-h { font-size: calc(32px * var(--lsz)); font-weight: 800; margin: 0; }
+        .lt-card { border: 4px solid var(--lite-line); border-radius: 20px; padding: calc(12px * var(--lsz)) 14px; }
+        .lt-card .k { font-size: calc(20px * var(--lsz)); font-weight: 700; }
+        .lt-card .v { font-size: calc(30px * var(--lsz)); font-weight: 800; line-height: 1.15; }
+        .lt-card .s { font-size: calc(22px * var(--lsz)); font-weight: 700; margin-top: 4px; }
+        .lt-card.hi { background: var(--lite-next-bg); color: var(--lite-next-fg); border-color: var(--lite-next-bg); }
+        .lt-ev { display: block; padding: calc(10px * var(--lsz)) 12px; border-bottom: 2px solid var(--lite-line); }
+        .lt-ev:last-child { border-bottom: none; }
+        .lt-ev .n { font-size: calc(23px * var(--lsz)); font-weight: 800; line-height: 1.2; }
+        .lt-ev .d { font-size: calc(19px * var(--lsz)); font-weight: 600; margin-top: 2px; }
+        .lt-ev .r { display: inline-block; margin-top: 6px; font-size: calc(20px * var(--lsz)); font-weight: 800; white-space: nowrap; padding: 2px 10px; border-radius: 10px; background: var(--lite-next-bg); color: var(--lite-next-fg); }
+        .lt-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 6px; }
+        .lt-bar button, .lt-wide { border: 3px solid var(--lite-line) !important; border-radius: 16px; font-size: calc(21px * var(--lsz)) !important; font-weight: 800; padding: calc(12px * var(--lsz)) 6px; text-align: center; }
+        .lt-wide.hi { background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; border-color: var(--lite-next-bg) !important; }
+        #lt-qdial { width: min(74vw, calc(42dvh * var(--fit, 1)), 420px); height: auto; display: block; margin: 0 auto; }
+        #lt-qdial .ring { fill: none; stroke: var(--lite-fg); stroke-width: 5; }
+        #lt-qdial .tick { stroke: var(--lite-fg); stroke-width: 3; }
+        #lt-qdial text { fill: var(--lite-fg); font: 800 26px system-ui, Roboto, sans-serif; text-anchor: middle; dominant-baseline: central; }
+        #lt-qdial .arrow { fill: var(--lite-next-bg); stroke: var(--lite-fg); stroke-width: 3; }
+        #lt-qdial.ok .arrow { fill: var(--lite-now); }
+        .lt-qdeg { text-align: center; font-size: calc(34px * var(--lsz)); font-weight: 800; }
+        .lt-qturn { text-align: center; font-size: calc(25px * var(--lsz)); font-weight: 800; border-radius: 14px; padding: 8px; }
+        .lt-qturn.ok { background: var(--lite-next-bg); color: var(--lite-next-fg); }
+        .lt-qstat { text-align: center; font-size: calc(18px * var(--lsz)); font-weight: 600; }
+</style>
+
+    <style id="lite-menu-css">
+        /* ---------- Лесен изглед: менюто и прозорците ---------- */
+        html[data-lite="1"] .sheet-overlay, html[data-lite="1"] .modal-overlay { background: rgba(0, 0, 0, 0.7) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+        html[data-lite="1"] .sheet, html[data-lite="1"] .modal-content {
+            background: var(--lite-bg) !important; color: var(--lite-fg) !important; border: 3px solid var(--lite-line) !important;
+            box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+            font-family: system-ui, -apple-system, Roboto, "Segoe UI", "Noto Sans", sans-serif !important; font-size: calc(1.15rem * var(--ls)) !important; }
+        html[data-lite="1"] .sheet-handle { background: var(--lite-fg) !important; opacity: 1; }
+        html[data-lite="1"] .sheet .ribbon, html[data-lite="1"] .modal-content .ribbon {
+            background: none !important; color: var(--lite-fg) !important; border: none !important; box-shadow: none !important; text-shadow: none !important;
+            font-size: calc(1.7rem * var(--ls)) !important; font-weight: 800 !important; letter-spacing: 0 !important; padding: 0 !important; font-family: inherit !important; }
+        html[data-lite="1"] .ribbon::before, html[data-lite="1"] .ribbon::after { display: none !important; }
+        html[data-lite="1"] .menu-group { background: transparent !important; border: 2px solid var(--lite-line) !important; border-radius: 16px !important; box-shadow: none !important; }
+        html[data-lite="1"] .menu-row { color: var(--lite-fg) !important; background: transparent !important; min-height: calc(3.6rem * var(--ls)); padding-top: 0.7rem; padding-bottom: 0.7rem; font-size: inherit !important; }
+        html[data-lite="1"] .menu-row + .menu-row { border-top: 2px solid var(--lite-line) !important; }
+        html[data-lite="1"] .menu-label { font-size: calc(1.18rem * var(--ls)) !important; font-weight: 700 !important; color: var(--lite-fg) !important; }
+        html[data-lite="1"] .menu-label small, html[data-lite="1"] .sheet small { color: var(--lite-fg) !important; opacity: 1 !important; font-size: calc(0.95rem * var(--ls)) !important; font-weight: 500; }
+        html[data-lite="1"] .menu-value { color: var(--lite-fg) !important; font-weight: 800 !important; font-size: calc(1.05rem * var(--ls)) !important; }
+        html[data-lite="1"] .menu-chev { color: var(--lite-fg) !important; opacity: 1 !important; font-size: 1.6em; }
+        html[data-lite="1"] .menu-icon { font-size: 1.3em; }
+        html[data-lite="1"] .switch { width: 3.4rem !important; height: 1.95rem !important; background: var(--lite-bg) !important; border: 3px solid var(--lite-line) !important; box-shadow: none !important; flex-shrink: 0; }
+        html[data-lite="1"] .switch::after { background: var(--lite-fg) !important; box-shadow: none !important; }
+        html[data-lite="1"] .switch:checked { background: var(--lite-next-bg) !important; border-color: var(--lite-next-bg) !important; }
+        html[data-lite="1"] .switch:checked::after { background: var(--lite-next-fg) !important; }
+        html[data-lite="1"] .lite-opts .lo-t { color: var(--lite-fg); font-size: calc(1.05rem * var(--ls)); }
+        html[data-lite="1"] .lite-seg button { border: 2px solid var(--lite-line) !important; font-size: calc(1rem * var(--ls)); }
+        html[data-lite="1"] .lite-seg button.on { outline: 4px solid var(--lite-line); outline-offset: 2px; }
+        html[data-lite="1"] .modal-action-button, html[data-lite="1"] .sheet-close {
+            background: var(--lite-bg) !important; color: var(--lite-fg) !important; border: 3px solid var(--lite-line) !important; box-shadow: none !important; text-shadow: none !important;
+            font-size: calc(1.15rem * var(--ls)) !important; font-weight: 800 !important; padding: 0.75rem 1.2rem !important; border-radius: 14px !important; }
+        html[data-lite="1"] .modal-action-button-primary, html[data-lite="1"] .sheet-close { background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; border-color: var(--lite-next-bg) !important; }
+        html[data-lite="1"] .sheet-close { width: 100%; }
+        html[data-lite="1"] .modal-content input, html[data-lite="1"] .modal-content select {
+            background: var(--lite-bg) !important; color: var(--lite-fg) !important; border: 2px solid var(--lite-line) !important; font-size: calc(1.1rem * var(--ls)) !important; }
+        html[data-lite="1"] .modal-content button:not(.modal-action-button) { color: var(--lite-fg) !important; background: var(--lite-bg) !important; border: 2px solid var(--lite-line) !important;
+            text-shadow: none !important; box-shadow: none !important; font-size: calc(1.1rem * var(--ls)) !important; font-weight: 700 !important; }
+        html[data-lite="1"] .modal-content button.active, html[data-lite="1"] .modal-content button.selected, html[data-lite="1"] .modal-content button[aria-pressed="true"] {
+            background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; border-color: var(--lite-next-bg) !important; }
+        html[data-lite="1"] .modal-content p, html[data-lite="1"] .modal-content label, html[data-lite="1"] .modal-content summary, html[data-lite="1"] .modal-content li,
+        html[data-lite="1"] .modal-content .install-note { color: var(--lite-fg) !important; opacity: 1 !important; }
+        html[data-lite="1"] .city-list-item { color: var(--lite-fg) !important; background: var(--lite-bg) !important; border: 2px solid var(--lite-line) !important; border-radius: 12px !important;
+            font-size: calc(1.25rem * var(--ls)) !important; font-weight: 700 !important; padding: 0.75rem 1rem !important; margin-bottom: 6px; text-shadow: none !important; box-shadow: none !important; }
+        html[data-lite="1"] .city-list-item.selected { background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; border-color: var(--lite-next-bg) !important; }
+        html[data-lite="1"] .city-list-item .world-country { color: inherit !important; opacity: 1 !important; }
+        html[data-lite="1"] .mode-seg { background: none !important; border: none !important; padding: 0 !important; gap: 8px !important; }
+        html[data-lite="1"] .loc-seg { grid-template-columns: 1fr 1fr !important; }
+        html[data-lite="1"] .mode-seg button { white-space: normal !important; overflow: visible !important; padding: 0.6rem 0.3rem !important; border-radius: 12px !important; }
+        html[data-lite="1"] .mode-seg button.active { background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; border-color: var(--lite-next-bg) !important; }
+        html[data-lite="1"] .ribbon { text-transform: none !important; }
+        html[data-lite="1"] .world-search { background: var(--lite-bg) !important; color: var(--lite-fg) !important; }
+        html[data-lite="1"] .world-search::placeholder { color: var(--lite-fg); opacity: 0.75; }
+        /* в лесния изглед темата, броячът, разширените времена и обратното броене нямат значение */
+        html[data-lite="1"] #menu-group-theme, html[data-lite="1"] label[for="opt-countdown"], html[data-lite="1"] label[for="opt-extended"], html[data-lite="1"] #menu-counter { display: none !important; }
     </style>
     <style id="perf">
         /* Пулсът на текущото време — само с прозрачност на отделен слой: без прерисуване на всеки кадър (по-леко за слаби телефони) */
@@ -1936,6 +2020,7 @@
 <body class="antialiased">
     <!-- Лесен изглед (включва се от менюто) -->
     <div id="lite-view" aria-label="Лесен изглед">
+      <div id="lt-main" class="lt-page">
         <div class="lt-top">
             <div class="lt-date"><span id="lt-day"></span><small id="lt-hijri"></small></div>
             <button id="lt-city" class="lt-city" aria-label="Смяна на града"></button>
@@ -1947,6 +2032,30 @@
             <button id="lt-cal"><span>🗓️</span>Календар</button>
             <button id="lt-menu"><span>☰</span>Меню</button>
         </div>
+      </div>
+      <div id="lt-cal" class="lt-page">
+        <h2 class="lt-h">🗓️ Календар</h2>
+        <div class="lt-card"><div class="k">Днес</div><div class="v" id="ltc-greg"></div><div class="s" id="ltc-hijri"></div></div>
+        <div class="lt-card hi" id="ltc-next"></div>
+        <div class="lt-card" style="padding:0 2px"><div id="ltc-list"></div></div>
+        <button class="lt-wide" id="ltc-month">Месечен календар</button>
+        <div class="lt-bar" style="grid-template-columns:1fr"><button id="ltc-back">← Назад</button></div>
+      </div>
+      <div id="lt-qibla" class="lt-page">
+        <h2 class="lt-h">🧭 Къбле</h2>
+        <svg id="lt-qdial" viewBox="-130 -130 260 260" aria-hidden="true">
+          <g id="lt-qrose"><circle class="ring" r="118"/>
+            <g id="lt-qticks"></g>
+            <text x="0" y="-92">С</text><text x="92" y="0">И</text><text x="0" y="92">Ю</text><text x="-92" y="0">З</text></g>
+          <g id="lt-qarrow"><path class="arrow" d="M0,-108 L26,-40 L9,-46 L9,40 L-9,40 L-9,-46 L-26,-40 Z"/></g>
+          <circle r="7" fill="var(--lite-fg)"/>
+        </svg>
+        <div class="lt-qdeg" id="ltq-deg"></div>
+        <div class="lt-qturn" id="ltq-turn"></div>
+        <button class="lt-wide hi" id="ltq-start">🧭 Включи компаса</button>
+        <div class="lt-qstat" id="ltq-stat"></div>
+        <div class="lt-bar"><button id="ltq-more">Без компас</button><button id="ltq-back">← Назад</button></div>
+      </div>
     </div>
     <button id="lite-back">← Обратно към лесния изглед</button>
     <div class="container">
@@ -2199,7 +2308,7 @@
                 </div>
             </div>
 
-            <div class="menu-group">
+            <div class="menu-group" id="menu-group-theme">
                 <button id="menu-theme" class="menu-row">
                     <span class="menu-icon">🎨</span>
                     <span class="menu-label">Тема<small id="menu-theme-note">Класическа · светла</small></span>
@@ -3941,11 +4050,11 @@
         // --- Лесен изглед ---
         const LITE_MONTHS = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
         const LITE_META = { bw: '#ffffff', yb: '#000000', wb: '#000000' };
-        let liteRowsKey = '';
+        let liteRowsKey = '', liteRowsFitKey = '';
         function applyLite() {
             const r = document.documentElement;
             if (liteMode) { r.setAttribute('data-lite', '1'); r.setAttribute('data-litecolor', liteColor); r.setAttribute('data-litesize', liteSize); }
-            else { r.removeAttribute('data-lite'); r.removeAttribute('data-litecolor'); r.removeAttribute('data-litesize'); r.removeAttribute('data-liteapp'); }
+            else { r.removeAttribute('data-lite'); r.removeAttribute('data-litecolor'); r.removeAttribute('data-litesize'); r.removeAttribute('data-liteapp'); r.removeAttribute('data-litepage'); }
             const meta = document.querySelector('meta[name="theme-color"]');
             if (meta && liteMode) meta.setAttribute('content', LITE_META[liteColor]);
             else if (meta && typeof applyTheme === 'function') applyTheme();
@@ -3953,7 +4062,7 @@
             document.querySelectorAll('#lite-colors button').forEach(b => b.classList.toggle('on', b.dataset.c === liteColor));
             document.querySelectorAll('#lite-sizes button').forEach(b => b.classList.toggle('on', b.dataset.s === liteSize));
             const o = document.getElementById('opt-lite'); if (o) o.checked = liteMode;
-            liteRowsKey = ''; renderLite();
+            liteRowsKey = ''; liteRowsFitKey = ''; renderLite(); fitLite();
         }
         function liteLeft(ms) {
             const m = Math.ceil(ms / 60000);
@@ -3963,6 +4072,7 @@
         }
         function renderLite() {
             if (!liteMode || document.documentElement.getAttribute('data-liteapp') === '1') return;
+            const pg = document.documentElement.getAttribute('data-litepage'); if (pg && pg !== 'main') return;
             const now = new Date(), isToday = selectedDate.toDateString() === now.toDateString();
             const dayEl = document.getElementById('lt-day'), dayTxt = `${getDayNameBg(selectedDate)}|${selectedDate.getDate()} ${LITE_MONTHS[selectedDate.getMonth()]}`;
             if (dayEl.dataset.v !== dayTxt) { dayEl.dataset.v = dayTxt; const [a, b2] = dayTxt.split('|'); dayEl.textContent = ''; dayEl.append(a, document.createElement('br'), b2); }
@@ -3978,6 +4088,7 @@
                 document.getElementById('lt-rows').innerHTML = prayersDataForDisplay.map((p, i) =>
                     `<div class="lt-row${i === curI ? ' now' : ''}${i === nextI ? ' next' : ''}"><span><span class="lt-n">${esc(p.displayName)}</span><span class="lt-tag">СЕГА</span></span><span>${esc(p.staticTime)}</span></div>`).join('');
             }
+            if (key !== liteRowsFitKey) { liteRowsFitKey = key; fitLite(); }
             const l1 = document.getElementById('lt-l1'), l2 = document.getElementById('lt-l2'), l3 = document.getElementById('lt-l3');
             if (!isToday) {
                 setTxt(l1, 'Избрана дата'); setTxt(l2, `${String(selectedDate.getDate()).padStart(2, '0')}.${String(selectedDate.getMonth() + 1).padStart(2, '0')}`); setTxt(l3, 'Натиснете за днес');
@@ -3994,15 +4105,85 @@
             setTxt(l2, next ? next.staticTime : (prayersDataForDisplay[0] ? vzFmt(when.getTime()) : '--:--'));
             setTxt(l3, liteLeft(when - now));
         }
+
+        // --- Лесен изглед: страници, календар, къбле, побиране в екрана ---
+        function litePage(p) {
+            document.documentElement.setAttribute('data-litepage', p);
+            if (p !== 'qibla' && typeof compassActive !== 'undefined' && compassActive) stopCompass(true);
+            if (p === 'cal') renderLiteCal();
+            if (p === 'qibla') { statsUse('kuble', 'Къбле – отворен екран'); try { updateQiblaInfo(); } catch (e) { console.warn(e); } renderLiteQibla(null); }
+            if (p === 'main') { liteRowsKey = ''; renderLite(); }
+            window.scrollTo(0, 0); fitLite();
+        }
+        async function renderLiteCal() {
+            const now = new Date(), h = OfflineCalc.gregorianToHijri(now);
+            setTxt(document.getElementById('ltc-greg'), `${getDayNameBg(now)}, ${now.getDate()} ${LITE_MONTHS[now.getMonth()]} ${now.getFullYear()}`);
+            setTxt(document.getElementById('ltc-hijri'), hijriDateEl ? hijriDateEl.textContent.trim() : `${h.day}.${h.month}.${h.year}`);
+            let evs = []; try { evs = await computeSacredEvents(); } catch (e) { console.warn(e); }
+            const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const days = (d) => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - t0) / 864e5);
+            const left = (n) => n === 0 ? 'днес' : n === 1 ? 'утре' : `след ${n} дни`;
+            const when = (e) => `${e.night ? 'вечерта на ' : ''}${getDayNameBg(e.date).toLowerCase()}, ${e.date.getDate()} ${LITE_MONTHS[e.date.getMonth()]}`;
+            const split = (n) => { try { return hcEvSplit(n); } catch (e) { return [n, '']; } };
+            const nx = evs[0];
+            document.getElementById('ltc-next').innerHTML = nx
+                ? `<div class="k">Следващ свещен ден</div><div class="v">${esc(split(nx.nameBg)[0])}</div><div class="s">${esc(when(nx))} · ${left(days(nx.date))}</div>`
+                : '<div class="v">—</div>';
+            document.getElementById('ltc-list').innerHTML = evs.slice(1, 9).map(e => { const [a, b] = split(e.nameBg);
+                return `<div class="lt-ev"><div><div class="n">${esc(a)}</div><div class="d">${esc(when(e))}${b ? ' · ' + esc(b) : ''}</div></div><div class="r">${left(days(e.date))}</div></div>`; }).join('');
+            fitLite();
+        }
+        function renderLiteQibla(heading) {
+            if (!liteMode || document.documentElement.getAttribute('data-litepage') !== 'qibla') return;
+            const q = typeof currentQibla === 'number' ? currentQibla : 0, hd = heading === null || heading === undefined ? 0 : heading;
+            const ticks = document.getElementById('lt-qticks');
+            if (!ticks.childElementCount) { let t = ''; for (let i = 0; i < 360; i += 30) { const a = i * Math.PI / 180; t += `<line class="tick" x1="${(Math.sin(a) * 106).toFixed(1)}" y1="${(-Math.cos(a) * 106).toFixed(1)}" x2="${(Math.sin(a) * 118).toFixed(1)}" y2="${(-Math.cos(a) * 118).toFixed(1)}"/>`; } ticks.innerHTML = t; }
+            document.getElementById('lt-qrose').setAttribute('transform', `rotate(${(-hd).toFixed(1)})`);
+            document.getElementById('lt-qarrow').setAttribute('transform', `rotate(${(q - hd).toFixed(1)})`);
+            const ok = heading !== null && heading !== undefined && Math.abs(angleDiff(q, heading)) <= 4;
+            document.getElementById('lt-qdial').classList.toggle('ok', ok);
+            setTxt(document.getElementById('ltq-deg'), `${Math.round(q)}° · ${directionName(q)}`);
+            const turn = document.getElementById('ltq-turn');
+            const tTxt = heading === null || heading === undefined ? 'Северът е горе (С)' : qiblaTurnEl.textContent;
+            const changed = turn.textContent.length !== tTxt.length || document.getElementById('ltq-stat').textContent !== qiblaStatusEl.textContent;
+            setTxt(turn, tTxt);
+            turn.classList.toggle('ok', ok);
+            setTxt(document.getElementById('ltq-start'), compassActive ? 'Спри компаса' : '🧭 Включи компаса');
+            setTxt(document.getElementById('ltq-stat'), qiblaStatusEl.textContent);
+            if (changed) fitLite();
+        }
+        // шрифтът се смалява толкова, колкото е нужно всичко да се побере в екрана
+        let liteFitRaf = 0;
+        function fitLite() {
+            if (!liteMode) return;
+            cancelAnimationFrame(liteFitRaf);
+            liteFitRaf = requestAnimationFrame(() => {
+                const v = document.getElementById('lite-view'), page = document.documentElement.getAttribute('data-litepage') || 'main';
+                if (page === 'cal' || document.documentElement.getAttribute('data-liteapp') === '1') { v.style.setProperty('--fit', '1'); return; }
+                let fit = 1; v.style.setProperty('--fit', '1'); v.style.minHeight = '0';
+                for (let i = 0; i < 4; i++) {
+                    const hgt = v.scrollHeight, avail = window.innerHeight;
+                    if (hgt <= avail) break;
+                    fit = Math.max(0.55, fit * (avail / hgt) * 0.985);
+                    v.style.setProperty('--fit', fit.toFixed(3));
+                }
+                v.style.minHeight = '';
+            });
+        }
+        window.addEventListener('resize', fitLite);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLite);
+        let liteReturnPage = 'main';
         function liteOpenApp(navId) {
+            liteReturnPage = document.documentElement.getAttribute('data-litepage') || 'main';
             document.documentElement.setAttribute('data-liteapp', '1');
             const b = document.getElementById(navId); if (b) b.click();
             window.scrollTo(0, 0);
         }
         function liteBackToMain() {
             document.documentElement.removeAttribute('data-liteapp');
+            if (typeof compassActive !== 'undefined' && compassActive) stopCompass(true);
             const b = document.getElementById('nav-prayers'); if (b) b.click();
-            window.scrollTo(0, 0); liteRowsKey = ''; renderLite();
+            litePage(liteReturnPage || 'main');
         }
         function renderCounterViz(force) {
             const box = document.getElementById('counter-viz');
@@ -4526,7 +4707,8 @@
             g.innerHTML = html;
         }
 
-        function renderQiblaDial(heading) {
+        function renderQiblaDial(heading) { renderQiblaDialApp(heading); renderLiteQibla(heading); }
+        function renderQiblaDialApp(heading) {
             qiblaMarker.setAttribute('transform', `rotate(${currentQibla.toFixed(1)})`);
             if (heading === null) {
                 qiblaRose.style.transform = 'rotate(0deg)';
@@ -4579,6 +4761,7 @@
 
         function setQiblaStatus(text, warn) {
             qiblaStatusEl.textContent = text;
+            if (liteMode) { const el = document.getElementById('ltq-stat'); if (el && el.textContent !== text) { el.textContent = text; fitLite(); } }
             qiblaStatusEl.classList.toggle('warn', !!warn);
         }
 
@@ -6036,8 +6219,13 @@
             document.querySelectorAll('#lite-sizes button').forEach(b => b.addEventListener('click', () => { liteSize = b.dataset.s; applyLite(); saveSettings(); }));
             document.getElementById('lt-city').addEventListener('click', openCitySelectionModal);
             document.getElementById('lt-menu').addEventListener('click', openMenu);
-            document.getElementById('lt-qibla').addEventListener('click', () => liteOpenApp('nav-qibla'));
-            document.getElementById('lt-cal').addEventListener('click', () => liteOpenApp('nav-sacred'));
+            document.getElementById('lt-qibla').addEventListener('click', () => litePage('qibla'));
+            document.getElementById('lt-cal').addEventListener('click', () => litePage('cal'));
+            document.getElementById('ltc-back').addEventListener('click', () => litePage('main'));
+            document.getElementById('ltq-back').addEventListener('click', () => litePage('main'));
+            document.getElementById('ltc-month').addEventListener('click', () => liteOpenApp('nav-sacred'));
+            document.getElementById('ltq-more').addEventListener('click', () => liteOpenApp('nav-qibla'));
+            document.getElementById('ltq-start').addEventListener('click', () => { qiblaStartBtn.click(); setTimeout(() => renderLiteQibla(compassActive && compassGotData ? smoothHeading : null), 50); });
             document.getElementById('lt-big').addEventListener('click', () => { if (selectedDate.toDateString() !== new Date().toDateString()) returnToToday(); });
             document.getElementById('lite-back').addEventListener('click', liteBackToMain);
             applyLite();
