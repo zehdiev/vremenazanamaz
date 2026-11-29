@@ -1891,8 +1891,8 @@
         .lt-big .l2 { font-size: calc(66px * var(--lsz)); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
         .lt-big .l3 { font-size: calc(26px * var(--lsz)); font-weight: 700; }
         .lt-rows { display: flex; flex-direction: column; gap: 6px; }
-        .lt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: calc(29px * var(--lsz)); font-weight: 700; padding: 0 12px; white-space: nowrap;
-            min-height: calc(58px * var(--lsz)); border-radius: 14px; border: 3px solid transparent; font-variant-numeric: tabular-nums; }
+        .lt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: calc(29px * var(--ls) * var(--rowfit, 1)); font-weight: 700; padding: 0 12px; white-space: nowrap;
+            min-height: calc(52px * var(--ls) * var(--rowfit, 1)); border-radius: 14px; border: 3px solid transparent; font-variant-numeric: tabular-nums; }
         .lt-row.next { background: var(--lite-next-bg); color: var(--lite-next-fg); }
         .lt-row.next .lt-n::before { content: '▶ '; font-size: 0.7em; vertical-align: 0.12em; }
         html[data-litesize="l"] .lt-row.next .lt-n::before { content: none; }
@@ -1900,7 +1900,7 @@
         .lt-tag { display: none; font-size: calc(16px * var(--lsz)); font-weight: 800; border-radius: 8px; padding: 3px 8px; margin-left: 10px; vertical-align: 0.25em; background: var(--lite-now); color: var(--lite-bg); }
         .lt-row.now .lt-tag { display: inline-block; }
         .lt-btns { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 6px; }
-        .lt-btns button { border: 3px solid var(--lite-line) !important; border-radius: 16px; text-align: center; font-size: calc(19px * var(--lsz)) !important; font-weight: 700; padding: 10px 0; }
+        .lt-btns button { border: 3px solid var(--lite-line) !important; border-radius: 16px; text-align: center; font-size: calc(19px * var(--lsz)) !important; font-weight: 700; padding: calc(8px * var(--lsz)) 0; line-height: 1.15; }
         .lt-btns button span { display: block; font-size: 1.45em; line-height: 1.1; }
         #lite-back { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 60; font: 700 22px system-ui, Roboto, sans-serif;
             padding: 14px 0; border-radius: 16px; background: var(--lite-next-bg); color: var(--lite-next-fg); border: 3px solid var(--lite-line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
@@ -1916,11 +1916,11 @@
         .lite-seg button.on { outline: 3px solid #1aaa42; outline-offset: 1px; }
             /* страници в лесния изглед */
         .lt-page { display: none; flex-direction: column; gap: calc(12px * var(--lsz)); flex: 1; }
-        html:not([data-litepage]) #lt-main, html[data-litepage="main"] #lt-main, html[data-litepage="cal"] #lt-cal, html[data-litepage="qibla"] #lt-qibla { display: flex; }
+        html:not([data-litepage]) #lt-main, html[data-litepage="main"] #lt-main, html[data-litepage="cal"] #ltp-cal, html[data-litepage="qibla"] #ltp-qibla { display: flex; }
         .lt-page > *, #lt-main > * { flex-shrink: 0; }
         html[data-litepage="qguide"] #lt-qguide { display: flex; }
         .lt-sticky { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; box-sizing: border-box; padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 10px); background: var(--lite-bg); border-top: 3px solid var(--lite-line); z-index: 5; }
-        #lt-cal, #lt-qguide { padding-bottom: calc(90px * var(--lsz) + env(safe-area-inset-bottom, 0px)); }
+        #ltp-cal, #lt-qguide { padding-bottom: calc(90px * var(--lsz) + env(safe-area-inset-bottom, 0px)); }
         .lt-sticky button { background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; border-color: var(--lite-next-bg) !important; }
         .lt-guide { display: flex; flex-direction: column; gap: 10px; }
         .lt-guide .qg-card { display: flex; gap: 12px; background: var(--lite-bg) !important; border: 3px solid var(--lite-line) !important; border-radius: 16px; padding: 12px; box-shadow: none !important; }
@@ -2046,14 +2046,14 @@
             <button id="lt-menu"><span>☰</span>Меню</button>
         </div>
       </div>
-      <div id="lt-cal" class="lt-page">
+      <div id="ltp-cal" class="lt-page">
         <h2 class="lt-h">🗓️ Календар</h2>
         <div class="lt-card"><div class="k">Днес</div><div class="v" id="ltc-greg"></div><div class="s" id="ltc-hijri"></div></div>
         <div class="lt-card hi" id="ltc-next"></div>
         <div class="lt-card" style="padding:0 2px"><div id="ltc-list"></div></div>
         <div class="lt-bar lt-sticky" style="grid-template-columns:1fr"><button id="ltc-back">← Назад</button></div>
       </div>
-      <div id="lt-qibla" class="lt-page">
+      <div id="ltp-qibla" class="lt-page">
         <h2 class="lt-h">🧭 Къбле</h2>
         <svg id="lt-qdial" viewBox="-130 -130 260 260" aria-hidden="true">
           <g id="lt-qrose"><circle class="ring" r="118"/>
@@ -4179,12 +4179,19 @@
             liteFitRaf = requestAnimationFrame(() => {
                 const v = document.getElementById('lite-view'), page = document.documentElement.getAttribute('data-litepage') || 'main';
                 if (page === 'cal' || page === 'qguide' || document.documentElement.getAttribute('data-liteapp') === '1') { v.style.setProperty('--fit', '1'); return; }
-                let fit = 1; v.style.setProperty('--fit', '1'); v.style.minHeight = '0';
-                for (let i = 0; i < 4; i++) {
+                // първо се смаляват заглавието, голямото каре и бутоните; редовете с времената — само ако пак не стига място
+                let fit = 1, rowfit = 1; v.style.setProperty('--fit', '1'); v.style.setProperty('--rowfit', '1'); v.style.minHeight = '0';
+                for (let i = 0; i < 5; i++) {
                     const hgt = v.scrollHeight, avail = window.innerHeight;
                     if (hgt <= avail) break;
-                    fit = Math.max(0.55, fit * (avail / hgt) * 0.985);
-                    v.style.setProperty('--fit', fit.toFixed(3));
+                    if (fit > 0.62) { fit = Math.max(0.62, fit * Math.pow(avail / hgt, 1.6) * 0.99); v.style.setProperty('--fit', fit.toFixed(3)); }
+                    else { rowfit = Math.max(0.6, rowfit * (avail / hgt) * 0.985); v.style.setProperty('--rowfit', rowfit.toFixed(3)); }
+                }
+                // и по ширина: дълго име + час да не излизат извън реда
+                for (let i = 0; i < 4; i++) {
+                    let worst = 1; v.querySelectorAll('.lt-row').forEach(r => { if (r.scrollWidth > r.clientWidth + 1) worst = Math.min(worst, r.clientWidth / r.scrollWidth); });
+                    if (worst >= 1) break;
+                    rowfit = Math.max(0.5, rowfit * worst * 0.97); v.style.setProperty('--rowfit', rowfit.toFixed(3));
                 }
                 v.style.minHeight = '';
             });
