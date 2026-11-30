@@ -1870,8 +1870,8 @@
         html[data-lite="1"] { --lite-bg: #fff; --lite-fg: #000; --lite-line: #000; --lite-next-bg: #0b5d1e; --lite-next-fg: #fff; --lite-now: #000; --ls: 1; }
         html[data-lite="1"][data-litecolor="yb"] { --lite-bg: #000; --lite-fg: #fff; --lite-line: #ffde00; --lite-next-bg: #ffde00; --lite-next-fg: #000; --lite-now: #ffde00; }
         html[data-lite="1"][data-litecolor="wb"] { --lite-bg: #000; --lite-fg: #fff; --lite-line: #fff; --lite-next-bg: #fff; --lite-next-fg: #000; --lite-now: #fff; }
-        html[data-lite="1"][data-litesize="s"] { --ls: 0.88; }
-        html[data-lite="1"][data-litesize="l"] { --ls: 1.16; }
+        html[data-lite="1"][data-litesize="s"] { --ls: 0.84; }
+        html[data-lite="1"][data-litesize="l"] { --ls: 1.26; }
         html[data-lite="1"] body::before, html[data-lite="1"] body::after { display: none !important; }
         html[data-lite="1"], html[data-lite="1"] body { background: var(--lite-bg) !important; }
         html[data-lite="1"]:not([data-liteapp="1"]) .container, html[data-lite="1"]:not([data-liteapp="1"]) .seo-foot { display: none !important; }
@@ -1902,7 +1902,7 @@
         .lt-row.now .lt-tag { display: inline-block; }
         .lt-btns { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 6px; }
         .lt-btns button { border: 3px solid var(--lite-line) !important; border-radius: 16px; text-align: center; font-size: calc(19px * var(--lsz)) !important; font-weight: 700; padding: calc(8px * var(--lsz)) 0; line-height: 1.15; }
-        .lt-btns button span { display: block; font-size: 1.45em; line-height: 1.1; }
+        .lt-btns button span { display: block; font-size: 1.3em; line-height: 1.1; }
         #lite-back { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); z-index: 60; font: 700 22px system-ui, Roboto, sans-serif;
             padding: 14px 0; border-radius: 16px; background: var(--lite-next-bg); color: var(--lite-next-fg); border: 3px solid var(--lite-line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
         html[data-lite="1"][data-liteapp="1"] .container { padding-bottom: 90px; }
@@ -4217,20 +4217,22 @@
             liteFitRaf = requestAnimationFrame(() => {
                 const v = document.getElementById('lite-view'), page = document.documentElement.getAttribute('data-litepage') || 'main';
                 if (page === 'cal' || page === 'qguide' || document.documentElement.getAttribute('data-liteapp') === '1') { v.style.setProperty('--fit', '1'); return; }
-                // първо се смаляват заглавието, голямото каре и бутоните; редовете с времената — само ако пак не стига място
-                let fit = 1, rowfit = 1; v.style.setProperty('--fit', '1'); v.style.setProperty('--rowfit', '1'); v.style.minHeight = '0';
+                // Редовете с времената са винаги в избрания размер (A / A / A).
+                // Ако не се побира на височина, се смаляват само заглавието, голямото каре и бутоните; ако пак не стига — страницата се превърта.
+                let fit = 1; v.style.setProperty('--fit', '1'); v.style.setProperty('--rowfit', '1'); v.style.minHeight = '0';
                 for (let i = 0; i < 5; i++) {
                     const hgt = v.scrollHeight, avail = window.innerHeight;
-                    if (hgt <= avail) break;
-                    if (fit > 0.62) { fit = Math.max(0.62, fit * Math.pow(avail / hgt, 1.6) * 0.99); v.style.setProperty('--fit', fit.toFixed(3)); }
-                    else { rowfit = Math.max(0.6, rowfit * (avail / hgt) * 0.985); v.style.setProperty('--rowfit', rowfit.toFixed(3)); }
+                    if (hgt <= avail || fit <= 0.6) break;
+                    fit = Math.max(0.6, fit * Math.pow(avail / hgt, 2) * 0.99); v.style.setProperty('--fit', fit.toFixed(3));
                 }
-                // и по ширина: дълго име + час да не излизат извън реда
-                for (let i = 0; i < 4; i++) {
-                    let worst = 1; v.querySelectorAll('.lt-row').forEach(r => { if (r.scrollWidth > r.clientWidth + 1) worst = Math.min(worst, r.clientWidth / r.scrollWidth); });
-                    if (worst >= 1) break;
-                    rowfit = Math.max(0.5, rowfit * worst * 0.97); v.style.setProperty('--rowfit', rowfit.toFixed(3));
-                }
+                // по ширина: само ред, който не се побира (дълго име + час), се смалява малко — останалите остават
+                v.querySelectorAll('.lt-row').forEach(r => {
+                    r.style.removeProperty('--rowfit');
+                    for (let i = 0; i < 3 && r.scrollWidth > r.clientWidth + 1; i++) {
+                        const k = parseFloat(r.style.getPropertyValue('--rowfit') || '1') * (r.clientWidth / r.scrollWidth) * 0.97;
+                        r.style.setProperty('--rowfit', Math.max(0.6, k).toFixed(3));
+                    }
+                });
                 v.style.minHeight = '';
             });
         }
