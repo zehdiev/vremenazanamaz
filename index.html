@@ -29,7 +29,7 @@
                 if (m === 'auto') m = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
                 document.documentElement.setAttribute('data-theme', t);
                 document.documentElement.setAttribute('data-mode', m);
-                if (st.liteMode) { document.documentElement.setAttribute('data-lite', '1'); document.documentElement.setAttribute('data-litecolor', st.liteColor || 'bw'); document.documentElement.setAttribute('data-litesize', st.liteSize || 'm'); }
+                if (st.liteMode) { document.documentElement.setAttribute('data-lite', '1'); document.documentElement.setAttribute('data-litecolor', st.liteColor || 'bw'); document.documentElement.setAttribute('data-litecounter', st.liteCounter || 'left'); document.documentElement.setAttribute('data-litesize', st.liteSize || 'm'); }
             } catch (e) { document.documentElement.setAttribute('data-theme', 'classic'); document.documentElement.setAttribute('data-mode', 'light'); }
         })();
     </script>
@@ -1888,7 +1888,8 @@
         .lt-city { flex-shrink: 0; white-space: nowrap; font-size: calc(22px * var(--lsz)); font-weight: 700; border: 3px solid var(--lite-line) !important; border-radius: 14px; padding: 8px 12px; max-width: 62%; overflow: hidden; text-overflow: ellipsis; }
         .lt-big { border: 4px solid var(--lite-line) !important; border-radius: 20px; padding: 12px 14px; text-align: center; }
         .lt-big .l1 { font-size: calc(24px * var(--lsz)); font-weight: 700; }
-        .lt-big .l2 { font-size: calc(66px * var(--lsz)); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+        .lt-big .l2 { font-size: calc(66px * var(--lsz)); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .lt-big .l2 .u { font-size: 0.45em; font-weight: 700; margin: 0 0.12em 0 0.08em; }
         .lt-big .l3 { font-size: calc(26px * var(--lsz)); font-weight: 700; }
         .lt-rows { display: flex; flex-direction: column; gap: 6px; }
         .lt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: calc(29px * var(--ls) * var(--rowfit, 1)); font-weight: 700; padding: 0 12px; white-space: nowrap;
@@ -1914,6 +1915,12 @@
         .lite-seg { display: flex; gap: 6px; }
         .lite-seg button { flex: 1; border-radius: 10px; padding: 8px 2px; font-weight: 800; border: 2px solid rgba(127, 127, 127, 0.5); line-height: 1.15; }
         .lite-seg button.on { outline: 3px solid #1aaa42; outline-offset: 1px; }
+        .lite-seg2 { display: grid; grid-template-columns: 1fr 1fr; }
+        .lite-seg2 button { background: rgba(127, 127, 127, 0.12); color: inherit; font-size: 0.95rem; padding: 8px 4px; }
+        .lite-seg2 button small { display: block; font-weight: 600; font-size: 0.78em; opacity: 0.85; margin-top: 2px; }
+        html[data-lite="1"] .lite-seg2 button { background: var(--lite-bg) !important; color: var(--lite-fg) !important; }
+        html[data-lite="1"] .lite-seg2 button.on { background: var(--lite-next-bg) !important; color: var(--lite-next-fg) !important; }
+        html[data-lite="1"][data-litecounter="none"] .lt-big { display: none !important; }
             /* страници в лесния изглед */
         .lt-page { display: none; flex-direction: column; gap: calc(12px * var(--lsz)); flex: 1; }
         html:not([data-litepage]) #lt-main, html[data-litepage="main"] #lt-main, html[data-litepage="cal"] #ltp-cal, html[data-litepage="qibla"] #ltp-qibla { display: flex; }
@@ -2305,6 +2312,13 @@
                         <button data-s="s" style="font-size:16px">A</button>
                         <button data-s="m" style="font-size:21px">A</button>
                         <button data-s="l" style="font-size:27px">A</button>
+                    </div>
+                    <div class="lo-t">Брояч</div>
+                    <div class="lite-seg lite-seg2" id="lite-counters">
+                        <button data-k="time">Час на намаза<small>14:35 · след 1 ч 30 мин</small></button>
+                        <button data-k="left">Колко остава<small>1 ч 30 мин</small></button>
+                        <button data-k="secs">Със секунди<small>1:30:15</small></button>
+                        <button data-k="none">Без брояч<small>само времената</small></button>
                     </div>
                 </div>
             </div>
@@ -3742,7 +3756,7 @@
         }
         // --- Изглед на брояча: класически / циферблат / лента ---
         let counterStyle = 'classic', isExtendedTimes = false;
-        let liteMode = false, liteColor = 'bw', liteSize = 'm';
+        let liteMode = false, liteColor = 'bw', liteSize = 'm', liteCounter = 'left';
         const COUNTER_STYLES = { classic: 'Класически', dial: 'Циферблат', strip: 'Лента', sky: 'Слънце и Луна' };
         const KERAHAT_MIN = 45, ISHRAK_MIN = 60, SABAH_MIN = 60, VIZ_LEAD_MIN = 90, NIGHT_SCALE = 0.5, FOCUS_GROW = 1.6, FOCUS_MIN_SHARE = 0.11;
         const FOCUS_ANIM_MS = 900;
@@ -4070,14 +4084,16 @@
         let liteRowsKey = '', liteRowsFitKey = '';
         function applyLite() {
             const r = document.documentElement;
-            if (liteMode) { r.setAttribute('data-lite', '1'); r.setAttribute('data-litecolor', liteColor); r.setAttribute('data-litesize', liteSize); }
-            else { r.removeAttribute('data-lite'); r.removeAttribute('data-litecolor'); r.removeAttribute('data-litesize'); r.removeAttribute('data-liteapp'); r.removeAttribute('data-litepage'); }
+            if (liteMode) { r.setAttribute('data-lite', '1'); r.setAttribute('data-litecolor', liteColor); r.setAttribute('data-litesize', liteSize); r.setAttribute('data-litecounter', liteCounter); }
+            else { r.removeAttribute('data-lite'); r.removeAttribute('data-litecolor'); r.removeAttribute('data-litesize'); r.removeAttribute('data-litecounter'); r.removeAttribute('data-liteapp'); r.removeAttribute('data-litepage'); }
             const meta = document.querySelector('meta[name="theme-color"]');
             if (meta && liteMode) meta.setAttribute('content', LITE_META[liteColor]);
             else if (meta && typeof applyTheme === 'function') applyTheme();
             const box = document.getElementById('lite-opts'); if (box) box.classList.toggle('on', liteMode);
             document.querySelectorAll('#lite-colors button').forEach(b => b.classList.toggle('on', b.dataset.c === liteColor));
             document.querySelectorAll('#lite-sizes button').forEach(b => b.classList.toggle('on', b.dataset.s === liteSize));
+            document.querySelectorAll('#lite-counters button').forEach(b => b.classList.toggle('on', b.dataset.k === liteCounter));
+            const l2 = document.getElementById('lt-l2'); if (l2) l2.dataset.v = '';
             const o = document.getElementById('opt-lite'); if (o) o.checked = liteMode;
             liteRowsKey = ''; liteRowsFitKey = ''; renderLite(); fitLite();
         }
@@ -4108,6 +4124,7 @@
             if (key !== liteRowsFitKey) { liteRowsFitKey = key; fitLite(); }
             const l1 = document.getElementById('lt-l1'), l2 = document.getElementById('lt-l2'), l3 = document.getElementById('lt-l3');
             if (!isToday) {
+                l2.dataset.v = '';
                 setTxt(l1, 'Избрана дата'); setTxt(l2, `${String(selectedDate.getDate()).padStart(2, '0')}.${String(selectedDate.getMonth() + 1).padStart(2, '0')}`); setTxt(l3, 'Натиснете за днес');
                 return;
             }
@@ -4118,9 +4135,30 @@
                 try { when = adjustedPrayerDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), f.name); } catch (e) { /* приблизително */ }
             }
             if (!when) { setTxt(l1, ''); setTxt(l2, '--:--'); setTxt(l3, ''); return; }
-            setTxt(l1, `Следва: ${label}`);
-            setTxt(l2, next ? next.staticTime : (prayersDataForDisplay[0] ? vzFmt(when.getTime()) : '--:--'));
-            setTxt(l3, liteLeft(when - now));
+            // голямото каре според избора в менюто
+            const at = next ? next.staticTime : vzFmt(when.getTime());
+            if (liteCounter === 'time' || liteCounter === 'secs') {
+                const nm0 = label.replace(' (утре)', '');
+                if (liteCounter === 'time') {
+                    setTxt(l1, next ? `Следва: ${nm0}` : `Следва: ${nm0} (утре)`);
+                    if (l2.dataset.v !== 't' + at) { l2.dataset.v = 't' + at; l2.textContent = at; }
+                    setTxt(l3, liteLeft(when - now));
+                } else {
+                    const sec = Math.max(0, Math.floor((when - now) / 1000)), txt = `${Math.floor(sec / 3600)}:${String(Math.floor(sec % 3600 / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+                    setTxt(l1, `До ${nm0} остават`);
+                    if (l2.dataset.v !== 's' + txt) { l2.dataset.v = 's' + txt; l2.textContent = txt; }
+                    setTxt(l3, next ? `${nm0} в ${at}` : `${nm0} утре в ${at}`);
+                }
+                return;
+            }
+            // „Колко остава“: часове и минути, без секунди; отдолу — кога е
+            const mins = Math.ceil((when - now) / 60000), hh = Math.floor(mins / 60), mm = mins % 60;
+            const big = mins <= 1 ? '<span class="u">под</span> 1<span class="u">мин</span>'
+                : (hh ? `${hh}<span class="u">ч</span> ${String(mm).padStart(2, '0')}<span class="u">мин</span>` : `${mm}<span class="u">мин</span>`);
+            const nm = label.replace(' (утре)', '');
+            setTxt(l1, `До ${nm} остават`);
+            if (l2.dataset.v !== big) { l2.dataset.v = big; l2.innerHTML = big; }
+            setTxt(l3, next ? `${nm} в ${at}` : `${nm} утре в ${at}`);
         }
 
         // --- Лесен изглед: страници, календар, къбле, побиране в екрана ---
@@ -5014,6 +5052,7 @@
                     [`n-broyach-${counterStyle}`, `Брояч: ${COUNTER_STYLES[counterStyle]}`],
                     [`n-imena-${isClassicalNamesActive ? 'klasicheski' : 'obiknoveni'}`, `Имена: ${isClassicalNamesActive ? 'класически' : 'обикновени'}`],
                     [`n-razshireni-${yn(isExtendedTimes)}`, `Разширени времена: ${ynBg(isExtendedTimes)}`],
+                    [`n-lesen-broyach-${liteMode ? liteCounter : 'ne'}`, `Лесен изглед – брояч: ${liteMode ? ({ time: 'час на намаза', left: 'колко остава', secs: 'със секунди', none: 'без брояч' })[liteCounter] : 'не'}`],
                     [`n-lesen-${liteMode ? liteColor + '-' + liteSize : 'ne'}`, `Лесен изглед: ${liteMode ? ({ bw: 'черно на бяло', yb: 'жълто на черно', wb: 'бяло на черно' })[liteColor] + ', букви ' + ({ s: 'малки', m: 'средни', l: 'големи' })[liteSize] : 'не'}`],
                     [`n-izvestiya-${yn(isNotifyActive)}`, `Тихи известия: ${ynBg(isNotifyActive)}`],
                     [`n-obratno-broene-${yn(isCountdownMode)}`, `Обратно броене в списъка: ${ynBg(isCountdownMode)}`],
@@ -6028,7 +6067,7 @@
                 isWakeLockActive: isWakeLockActive,
                 isNotifyActive: isNotifyActive,
                 counterStyle: counterStyle,
-                liteMode: liteMode, liteColor: liteColor, liteSize: liteSize,
+                liteMode: liteMode, liteColor: liteColor, liteSize: liteSize, liteCounter: liteCounter,
                 isExtendedTimes: isExtendedTimes,
                 isCountdownMode: isCountdownMode,
                 theme: appTheme,
@@ -6056,7 +6095,7 @@
                     isWakeLockActive = savedSettings.isWakeLockActive || false;
                     isNotifyActive = savedSettings.isNotifyActive || false;
                     isExtendedTimes = savedSettings.isExtendedTimes || false;
-                    liteMode = !!savedSettings.liteMode; liteColor = ['bw', 'yb', 'wb'].includes(savedSettings.liteColor) ? savedSettings.liteColor : 'bw'; liteSize = ['s', 'm', 'l'].includes(savedSettings.liteSize) ? savedSettings.liteSize : 'm';
+                    liteMode = !!savedSettings.liteMode; liteColor = ['bw', 'yb', 'wb'].includes(savedSettings.liteColor) ? savedSettings.liteColor : 'bw'; liteCounter = ['time', 'left', 'secs', 'none'].includes(savedSettings.liteCounter) ? savedSettings.liteCounter : 'left'; liteSize = ['s', 'm', 'l'].includes(savedSettings.liteSize) ? savedSettings.liteSize : 'm';
                     counterStyle = COUNTER_STYLES[savedSettings.counterStyle] ? savedSettings.counterStyle : 'classic';
                     isCustomDateSelected = savedSettings.isCustomDateSelected || false;
                     isCountdownMode = savedSettings.isCountdownMode || false;
@@ -6245,6 +6284,7 @@
             });
             document.querySelectorAll('#lite-colors button').forEach(b => b.addEventListener('click', () => { liteColor = b.dataset.c; applyLite(); saveSettings(); }));
             document.querySelectorAll('#lite-sizes button').forEach(b => b.addEventListener('click', () => { liteSize = b.dataset.s; applyLite(); saveSettings(); }));
+            document.querySelectorAll('#lite-counters button').forEach(b => b.addEventListener('click', () => { liteCounter = b.dataset.k; applyLite(); saveSettings(); }));
             document.getElementById('lt-city').addEventListener('click', openCitySelectionModal);
             document.getElementById('lt-menu').addEventListener('click', openMenu);
             document.getElementById('lt-qibla').addEventListener('click', () => litePage('qibla'));
