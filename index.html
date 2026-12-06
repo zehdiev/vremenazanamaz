@@ -2295,6 +2295,13 @@
             <div class="sheet-title"><h3 class="ribbon text-base">Меню</h3></div>
 
             <div class="menu-group">
+                <button id="menu-share" class="menu-row">
+                    <span class="menu-icon">📤</span>
+                    <span class="menu-label">Сподели приложението<small>С приятели и семейство – Viber, WhatsApp, Facebook…</small></span>
+                    <span class="menu-chev">›</span>
+                </button>
+            </div>
+            <div class="menu-group">
                 <label class="menu-row" for="opt-lite">
                     <span class="menu-icon">👓</span>
                     <span class="menu-label">Лесен изглед<small>Едър шрифт, силен контраст, без снимки и анимации</small></span>
@@ -3592,7 +3599,8 @@
                 currentHijriDate = `${hijri.day}\u00a0${hijriMonthNamesBg[hijri.month - 1]} ${hijri.year}\u00a0г.`;   // пренася се само преди годината
                 hijriDateEl.textContent = currentHijriDate;
                 updateHeaderMoonIcon();
-                const foundSacredDay = sacredEventOn(selectedDate);
+                // само името на събитието — уточнението в скобите (напр. „1 Реджеб“) вече се вижда в хиджри датата
+                const foundSacredDay = sacredEventOn(selectedDate).replace(/\s*\([^()]*\)\s*$/, '');
                 sacredDayInfoEl.textContent = foundSacredDay;
                 sacredDayInfoEl.classList.toggle('hidden', !foundSacredDay);
 
@@ -6279,6 +6287,20 @@
                 isExtendedTimes = e.target.checked; saveSettings(); displayPrayerTimes();
             });
             // --- Лесен изглед ---
+            // --- Сподели приложението ---
+            document.getElementById('menu-share').addEventListener('click', async () => {
+                const url = 'https://zehdiev.github.io/vremenazanamaz/';
+                const text = 'Времена за намаз – точните времена за България, брояч, къбле и календар. Безплатно, без реклами, работи и без интернет.';
+                statsUse('spodelyane', 'Сподели приложението – натиснато');
+                if (navigator.share) {
+                    try { await navigator.share({ title: 'Времена за намаз', text, url }); statsUse('spodelyane-ok', 'Сподели приложението – изпратено'); }
+                    catch (e) { /* отказано от потребителя */ }
+                    return;
+                }
+                // няма вградено меню за споделяне (напр. компютър) — копираме връзката
+                try { await navigator.clipboard.writeText(`${text}\n${url}`); showMessage('Връзката е копирана – поставете я в съобщение'); }
+                catch (e) { window.prompt('Копирайте връзката:', url); }
+            });
             document.getElementById('opt-lite').addEventListener('change', (e) => {
                 liteMode = e.target.checked; applyLite(); saveSettings();
                 statsUse(liteMode ? 'lesen-vkl' : 'lesen-izkl', liteMode ? 'Лесен изглед: включен' : 'Лесен изглед: изключен');
