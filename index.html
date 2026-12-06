@@ -467,7 +467,7 @@
             font-weight: 600; /* Make them a bit bolder */
             text-shadow: 0 0 5px rgba(255,255,255,0.4); /* Subtle glow */
         }
-        #sacred-day-info {
+        #sacred-day-info, .sacred-day-extra {
             color: #98fb98; /* PaleGreen for sacred day/night */
             font-weight: 700; /* Extra bold */
             text-shadow: 0 0 8px rgba(152, 251, 152, 0.7); /* Stronger glow for sacred day */
@@ -660,7 +660,7 @@
         #hijri-and-sacred-info #hijri-date { color: var(--emerald-2); }
         #hijri-and-sacred-info #selected-city-display { color: inherit; text-shadow: none; font-weight: 600; }
         .header-tap:hover { background-color: rgba(8, 63, 48, 0.06); }
-        #sacred-day-info {
+        #sacred-day-info, .sacred-day-extra {
             color: var(--emerald); text-shadow: none; font-weight: 700; font-size: 0.8rem;
             background: var(--green-soft); border: 1px solid rgba(8, 63, 48, 0.15);
             padding: 0.15rem 0.6rem; border-radius: 999px; text-align: right;
@@ -1059,7 +1059,7 @@
             .qibla-guide { margin-top: 0.4rem; }
         }
         @media (max-height: 620px) {
-            #sacred-day-info { display: none; }
+            #sacred-day-info, .sacred-day-extra { display: none; }
             .ornament { display: none; }
             .elapsed-line { padding: 0.15rem 0.7rem; }
             .elapsed-time { font-size: 1rem; }
@@ -1104,7 +1104,7 @@
         #hijri-date { white-space: normal; overflow-wrap: break-word; text-align: right; min-width: 0; }
         @media (max-width: 400px) { #hijri-date { font-size: 0.8rem; } .container { padding-top: 1.15rem !important; } }
         .hijri-moon-icon { margin-top: 0.05rem; }
-        #sacred-day-info { max-width: 100%; white-space: normal; }
+        #sacred-day-info, .sacred-day-extra { max-width: 100%; white-space: normal; }
         #city-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         #return-today-btn { padding: 0.2rem 0.6rem; font-size: 0.8rem; }
         #prayer-times-view { touch-action: pan-y; }
@@ -1507,7 +1507,7 @@
         html[data-mode="dark"] #gregorian-date-info #current-day.is-friday { color: var(--accent-hi); }
         html[data-mode="dark"] #hijri-and-sacred-info #hijri-date { color: var(--title); }
         html[data-mode="dark"] #gregorian-date-info #current-day.is-weekend { color: #ff7b72; }
-        #sacred-day-info { color: var(--now-ink); background: var(--green-soft); border-color: rgba(var(--a-rgb), 0.3); }
+        #sacred-day-info, .sacred-day-extra { color: var(--now-ink); background: var(--green-soft); border-color: rgba(var(--a-rgb), 0.3); }
         .chip, .day-arrow { background: var(--surf-1); color: var(--chip-ink); border-color: var(--surf-border); box-shadow: inset 0 1px 0 var(--surf-border), 0 3px 8px -4px rgba(0, 0, 0, 0.3); }
         .chip:hover, .day-arrow:hover { background: var(--surf-1); filter: brightness(1.06); }
         .chip-accent, .ib-go { background: var(--green) !important; color: #fff !important; }
@@ -1774,7 +1774,7 @@
         html[data-theme="lcd"][data-counter="strip"] .counter-core { flex-wrap: wrap; row-gap: 0; }
         html[data-theme="lcd"] #elapsed-fill { background: var(--lcd-ink) !important; }
         html[data-theme="lcd"] .elapsed-bar { background: rgba(26, 30, 24, 0.15) !important; }
-        html[data-theme="lcd"] #sacred-day-info { background: transparent !important; color: var(--lcd-ink) !important; border: 1.5px solid var(--lcd-ink) !important; }
+        html[data-theme="lcd"] #sacred-day-info, html[data-theme="lcd"] .sacred-day-extra { background: transparent !important; color: var(--lcd-ink) !important; border: 1.5px solid var(--lcd-ink) !important; }
         html[data-theme="lcd"] #current-day.is-friday, html[data-theme="lcd"] #current-day.is-weekend { color: var(--lcd-ink) !important; }
         html[data-theme="lcd"] input, html[data-theme="lcd"] select, html[data-theme="lcd"] textarea { color: var(--lcd-ink) !important; background: transparent !important; }
         html[data-theme="lcd"] ::placeholder { color: rgba(26, 30, 24, 0.45) !important; }
@@ -1884,6 +1884,8 @@
         #lite-view button { font: inherit; color: inherit; background: none; cursor: pointer; }
         .lt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
         .lt-date { font-size: calc(21px * var(--lsz)); font-weight: 700; }
+        .lt-event { white-space: pre-line; font-weight: 800 !important; color: var(--lite-now); }
+        .lt-event:empty { display: none !important; }
         .lt-date small { display: block; font-size: calc(18px * var(--lsz)); font-weight: 600; margin-top: 2px; }
         .lt-city { flex-shrink: 0; white-space: nowrap; font-size: calc(22px * var(--lsz)); font-weight: 700; border: 3px solid var(--lite-line) !important; border-radius: 14px; padding: 8px 12px; max-width: 62%; overflow: hidden; text-overflow: ellipsis; }
         .lt-big { border: 4px solid var(--lite-line) !important; border-radius: 20px; padding: 12px 14px; text-align: center; }
@@ -2042,7 +2044,7 @@
     <div id="lite-view" aria-label="Лесен изглед">
       <div id="lt-main" class="lt-page">
         <div class="lt-top">
-            <div class="lt-date"><span id="lt-day"></span><small id="lt-hijri"></small></div>
+            <div class="lt-date"><span id="lt-day"></span><small id="lt-hijri"></small><small id="lt-event" class="lt-event"></small></div>
             <button id="lt-city" class="lt-city" aria-label="Смяна на града"></button>
         </div>
         <button id="lt-big" class="lt-big"><div class="l1" id="lt-l1"></div><div class="l2" id="lt-l2"></div><div class="l3" id="lt-l3"></div></button>
@@ -3070,6 +3072,12 @@
         }
 
         // Свещен ден на конкретна дата (или празен низ)
+        // Всички свещени дни/нощи на дадена дата (напр. Начало на Трите Месеца и Нощта Регаиб в един ден)
+        function sacredEventsOn(date) {
+            const hYear = OfflineCalc.gregorianToHijri(date).year, target = date.toDateString(), out = [];
+            for (const y of [hYear - 1, hYear, hYear + 1]) for (const e of sacredEventsForHijriYear(y)) if (e.date.toDateString() === target && !out.includes(e.nameBg)) out.push(e.nameBg);
+            return out;
+        }
         function sacredEventOn(date) {
             const hYear = OfflineCalc.gregorianToHijri(date).year;
             const target = date.toDateString();
@@ -3600,9 +3608,14 @@
                 hijriDateEl.textContent = currentHijriDate;
                 updateHeaderMoonIcon();
                 // само името на събитието — уточнението в скобите (напр. „1 Реджеб“) вече се вижда в хиджри датата
-                const foundSacredDay = sacredEventOn(selectedDate).replace(/\s*\([^()]*\)\s*$/, '');
-                sacredDayInfoEl.textContent = foundSacredDay;
-                sacredDayInfoEl.classList.toggle('hidden', !foundSacredDay);
+                const sacredNames = sacredEventsOn(selectedDate).map(n => n.replace(/\s*\([^()]*\)\s*$/, ''));
+                sacredDayInfoEl.textContent = sacredNames[0] || '';
+                sacredDayInfoEl.classList.toggle('hidden', !sacredNames.length);
+                // второ (и следващо) събитие в същия ден — отделно каре отдолу
+                document.querySelectorAll('.sacred-day-extra').forEach(el => el.remove());
+                let afterEl = sacredDayInfoEl;
+                sacredNames.slice(1).forEach(n => { const x = document.createElement('span'); x.className = 'sacred-day-extra font-semibold text-sm mt-1'; x.textContent = n; afterEl.after(x); afterEl = x; });
+                currentSacredNames = sacredNames;
 
                 displayPrayerTimes();
                 if (isNotifyActive) refreshNotify(false);
@@ -3764,6 +3777,7 @@
         }
         // --- Изглед на брояча: класически / циферблат / лента ---
         let counterStyle = 'classic', isExtendedTimes = false;
+        let currentSacredNames = [];
         let liteMode = false, liteColor = 'bw', liteSize = 'm', liteCounter = 'left';
         const COUNTER_STYLES = { classic: 'Класически', dial: 'Циферблат', strip: 'Лента', sky: 'Слънце и Луна' };
         const KERAHAT_MIN = 45, ISHRAK_MIN = 60, SABAH_MIN = 60, VIZ_LEAD_MIN = 90, NIGHT_SCALE = 0.5, FOCUS_GROW = 1.6, FOCUS_MIN_SHARE = 0.11;
@@ -4118,6 +4132,7 @@
             const dayEl = document.getElementById('lt-day'), dayTxt = `${getDayNameBg(selectedDate)}|${selectedDate.getDate()} ${LITE_MONTHS[selectedDate.getMonth()]}`;
             if (dayEl.dataset.v !== dayTxt) { dayEl.dataset.v = dayTxt; const [a, b2] = dayTxt.split('|'); dayEl.textContent = ''; dayEl.append(a, document.createElement('br'), b2); }
             setTxt(document.getElementById('lt-hijri'), hijriDateEl ? hijriDateEl.textContent.trim() : '');
+            setTxt(document.getElementById('lt-event'), currentSacredNames.join('\n'));
             setTxt(document.getElementById('lt-city'), '📍 ' + locationName());
             // редовете: същите „сега“ и „следва“ като в основния списък
             const mainRows = prayerTimesListEl.querySelectorAll(':scope > .prayer-row');
